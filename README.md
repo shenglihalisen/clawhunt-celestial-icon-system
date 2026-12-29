@@ -1,59 +1,42 @@
-# 星图观测台 · 天文线性图标系统 / Celestial Observatory Icon System
+# 星图观测台 · 天文线性图标系统
 
-中文 | English below
+给一款天文观测记录产品做的 24 枚线性图标：24×24 网格、1.5 px 描边、圆头圆角，四组各 6 枚（仪器 / 天体 / 观测 / 星表）。打开 `solution/index.html` 可以检索、切分组、调尺寸和描边、切明暗主题、看构造线、点图标看源码、导出 Sprite 和几何 JSON。
 
-## 交付内容
+## 怎么跑
 
-本仓库是 Visual Coding「参考设计复刻 · 图标系统复刻 · 专家」的一道完整题包，含四部分：
+双击 `solution/index.html`，或者 `cd solution && python -m http.server 8000`。
 
-1. **原始需求**：`task/brief.md`（R1–R11 多轮演进与验收标准映射）
-2. **输入素材**：`inputs/data/icons.json`（24 枚图标几何定义）、`inputs/design/spec.md`（量化设计规范）、`inputs/design/reference.png`（1440×900 参考图）
-3. **参考成品**：`solution/`（零依赖原生 HTML/CSS/JS，直接打开 `index.html` 即可运行），`solution/README.md` 为需求→实现对照表
-4. **验收 rubric**：`rubric.md`（视觉 V1–V5 / 功能 F1–F6 / 定量 Q1–Q6 + 反向检查）
+## 仓库里有什么
 
-## 关键指标
+- `task/brief.md` —— 需求书（R1–R11，从初稿到定稿）
+- `inputs/data/icons.json` —— 24 枚图标的几何定义（原语列表，带角色 p / s / a / d）
+- `inputs/design/spec.md` —— 量化规范（网格 / 描边 / 安全区 / 调色）；`reference.png` 是 1440×900 参考截图
+- `solution/` —— `index.html` / `styles.css` / `app.js` / `data.js`（由 `tools/build_data_js.py` 生成）
+- `rubric.md` —— 评分表（V1–V5 / F1–F6 / Q1–Q6）
+- `tools/` —— `gen_icons.py`（生成几何）、`build_data_js.py`、`capture_reference.py`、`verify.py`
 
-- 24×24 网格，默认 1.5 px 描边，round cap/join，安全区 2.5
-- 24 枚原创天文线性图标，仪器 / 天体 / 观测 / 星表 四组各 6 枚
-- 支持检索、分组、尺寸、描边、双主题、构造线、详情/复制 SVG、导出 Sprite 与 JSON
-- 一键复验：`python tools/verify.py`（末行 `ALL CHECKS PASSED (n/n)`）
-- 实测结果见 `verification-evidence.json`；三档视口截图见 `evidence/`
+## 实测
 
-## 关键实测数字 / Key Measured Results
-
-| 项 / Metric | 实测 / Measured |
+| 项 | 结果 |
 |---|---|
-| 一键复验 / Verification | `ALL CHECKS PASSED (64/64)`（64 项断言全过 / 64 checks passed） |
-| 参考图相似度 / Reference similarity | `1.0000`（阈值 ≥ 0.985） |
-| 确定性截图 / Deterministic SHA-256 | `3e5868c50f2d9e16…`（两次独立加载完全相同 / identical across reloads） |
-| 聚合哈希 / Aggregate hash | `c3407bb5`（JS 与 Python 独立复算一致 / matched） |
-| 图标数量 / Icon count | 24 枚，4 组各 6 枚 / 24 icons, 4 groups of 6 |
-| 三档视口 / Viewports | 390 / 768 / 1440 px 均无横向溢出 / no horizontal overflow |
+| `python tools/verify.py` | 64/64 |
+| 参考截图相似度 | 1.0000 |
+| 确定性截图 SHA-256 | `3e5868c5…`（两次独立加载相同） |
+| 聚合哈希（JS vs Python） | `c3407bb5`，一致 |
+| 图标数量 | 24 枚，4 组 × 6 |
+| 视口 | 390 / 768 / 1440 无横向滚动 |
 
-## 复现
+## 说明
 
-```bash
-python tools/gen_icons.py          # 由几何定义生成 inputs/data/icons.json
-python tools/build_data_js.py      # 生成 solution/data.js
-python tools/capture_reference.py  # 重新捕获参考图
-python tools/verify.py             # 完整验收（需 Python 3 + Pillow + websocket-client + Chromium）
-```
+- 颜色只用四个语义角色：`p` 主轮廓、`s` 辅助结构、`a` 强调（星辉金）、`d` 强调实心点；暗 / 亮两套调色板。
+- 单图标的 SVG 字符串在 JS 和 Python 里各算一遍，要逐字符一致，所以数字格式（写 12 而不是 12.0）得统一。
+- 聚合哈希是 FNV-1a 32 位，JS 侧用 `Math.imul` 防溢出。
+- 其余交互细节见 `solution/README.md`。
 
-## 来源与授权
+## 授权
 
-全部图标几何、页面代码、参考图由 `tools/` 内脚本原创合成，无外部素材、无第三方库、无真实生产数据。MIT 许可，授权覆盖 AI 模型训练与评测并允许改写加工；详见 `PROVENANCE.md` 与 `LICENSE`。
+MIT。几何、规范、参考图均为原创，没有第三方图标库。详见 `PROVENANCE.md`。
 
 ---
 
-## English
-
-This repository is a complete Visual Coding "Reference Design Replication · Icon System" task package:
-
-1. **Original brief**: `task/brief.md` (R1–R11 evolution and acceptance mapping)
-2. **Inputs**: `inputs/data/icons.json` (24 glyph geometries), `inputs/design/spec.md` (quantitative spec), `inputs/design/reference.png` (1440×900 reference)
-3. **Reference implementation**: `solution/` (zero-dependency vanilla HTML/CSS/JS; open `index.html` directly), with `solution/README.md` mapping requirements to code
-4. **Acceptance rubric**: `rubric.md` (Visual V1–V5 / Functional F1–F6 / Quantitative Q1–Q6 + negative checks)
-
-Highlights: 24×24 grid, 1.5 px stroke, round caps/joins, 2.5 padding; 24 original astronomical line icons in four groups of six; search, grouping, size/stroke/theme switching, construction guides, inspector, SVG copy, sprite and JSON export; deterministic one-command verification via `python tools/verify.py`.
-
-All geometry, code and reference imagery are original synthetic outputs of `tools/`, with no external assets or third-party libraries. MIT license covering AI training and evaluation with permission to modify; see `PROVENANCE.md` and `LICENSE`.
+**English.** A 24-icon line system for an astronomy observation app: 24×24 grid, 1.5 px strokes, round caps, four groups of six (instruments, celestial bodies, observing, star charts). Search, group filter, size/stroke switches, dark/light themes, construction guides, per-icon SVG copy, and sprite/JSON export. `python tools/verify.py` runs 64 checks, including an aggregate hash that matches between JS and Python. MIT.
