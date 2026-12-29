@@ -2,6 +2,8 @@
 
 ![首屏截图](evidence/shot_1440.png)
 
+![768px](evidence/shot_768.png) · ![390px](evidence/shot_390.png)
+
 
 给一款天文观测记录产品做的 24 枚线性图标：24×24 网格、1.5 px 描边、圆头圆角，四组各 6 枚（仪器 / 天体 / 观测 / 星表）。打开 `solution/index.html` 可以检索、切分组、调尺寸和描边、切明暗主题、看构造线、点图标看源码、导出 Sprite 和几何 JSON。
 
@@ -35,6 +37,8 @@
 - 单图标的 SVG 字符串在 JS 和 Python 里各算一遍，要逐字符一致，所以数字格式（写 12 而不是 12.0）得统一。
 - 聚合哈希是 FNV-1a 32 位，JS 侧用 `Math.imul` 防溢出。
 - 其余交互细节见 `solution/README.md`。
+
+> 逐条验收自查：[ACCEPTANCE.md](ACCEPTANCE.md)
 
 ## 已知边界
 
