@@ -19,6 +19,17 @@
 - 一键复验：`python tools/verify.py`（末行 `ALL CHECKS PASSED (n/n)`）
 - 实测结果见 `verification-evidence.json`；三档视口截图见 `evidence/`
 
+## 关键实测数字 / Key Measured Results
+
+| 项 / Metric | 实测 / Measured |
+|---|---|
+| 一键复验 / Verification | `ALL CHECKS PASSED (64/64)`（64 项断言全过 / 64 checks passed） |
+| 参考图相似度 / Reference similarity | `1.0000`（阈值 ≥ 0.985） |
+| 确定性截图 / Deterministic SHA-256 | `3e5868c50f2d9e16…`（两次独立加载完全相同 / identical across reloads） |
+| 聚合哈希 / Aggregate hash | `c3407bb5`（JS 与 Python 独立复算一致 / matched） |
+| 图标数量 / Icon count | 24 枚，4 组各 6 枚 / 24 icons, 4 groups of 6 |
+| 三档视口 / Viewports | 390 / 768 / 1440 px 均无横向溢出 / no horizontal overflow |
+
 ## 复现
 
 ```bash

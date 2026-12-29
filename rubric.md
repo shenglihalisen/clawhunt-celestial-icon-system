@@ -31,7 +31,7 @@
 | Q2 | `solution/data.js` 内嵌 `ICON_SPEC` 与 `inputs/data/icons.json` 深度相等 | `verify.py` `data.js == icons.json` |
 | Q3 | `solution/` 除 SVG `xmlns` 外无 `http(s)://` 引用；加载资源全部来自 `127.0.0.1`；console error = 0 | `verify.py` offline / resource / console checks |
 | Q4 | 三档视口 390 / 768 / 1440 下 `scrollWidth <= innerWidth` | `verify.py` viewport checks |
-| Q5 | 确定性：同状态两次独立加载截图 SHA-256 完全相同；JS 聚合哈希与 Python 独立复算一致 | `verify.py` determinism / aggHash checks |
+| Q5 | 确定性：同状态两次独立加载截图 SHA-256 完全相同（实测 `3e5868c50f2d9e16…`）；JS 聚合哈希与 Python 独立复算一致（实测 `c3407bb5`） | `verify.py` determinism / aggHash checks |
 | Q6 | `python tools/verify.py` 末行 `ALL CHECKS PASSED (n/n)` | `verification-evidence.json` |
 
 ## 反向检查
