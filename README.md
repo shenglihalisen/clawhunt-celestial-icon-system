@@ -22,7 +22,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 69/69 |
+| `python tools/verify.py` | 72/72 |
 | 参考截图相似度 | 1.0000 |
 | 确定性截图 SHA-256 | `3e5868c5…`（两次独立加载相同） |
 | 聚合哈希（JS vs Python） | `c3407bb5`，一致 |
@@ -47,4 +47,4 @@ MIT。几何、规范、参考图均为原创，没有第三方图标库。详�
 
 ---
 
-**English.** A 24-icon line system for an astronomy observation app: 24×24 grid, 1.5 px strokes, round caps, four groups of six (instruments, celestial bodies, observing, star charts). Search, group filter, size/stroke switches, dark/light themes, construction guides, per-icon SVG copy, and sprite/JSON export. `python tools/verify.py` runs 69 checks, including an aggregate hash that matches between JS and Python. MIT.
+**English.** A 24-icon line system for an astronomy observation app: 24×24 grid, 1.5 px strokes, round caps, four groups of six (instruments, celestial bodies, observing, star charts). Search, group filter, size/stroke switches, dark/light themes, construction guides, per-icon SVG copy, and sprite/JSON export. `python tools/verify.py` runs 72 checks, including an aggregate hash that matches between JS and Python. MIT.
