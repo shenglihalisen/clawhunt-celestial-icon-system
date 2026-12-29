@@ -1,5 +1,8 @@
 # 星图观测台 · 天文线性图标系统
 
+![首屏截图](evidence/shot_1440.png)
+
+
 给一款天文观测记录产品做的 24 枚线性图标：24×24 网格、1.5 px 描边、圆头圆角，四组各 6 枚（仪器 / 天体 / 观测 / 星表）。打开 `solution/index.html` 可以检索、切分组、调尺寸和描边、切明暗主题、看构造线、点图标看源码、导出 Sprite 和几何 JSON。
 
 ## 怎么跑
@@ -19,7 +22,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 64/64 |
+| `python tools/verify.py` | 69/69 |
 | 参考截图相似度 | 1.0000 |
 | 确定性截图 SHA-256 | `3e5868c5…`（两次独立加载相同） |
 | 聚合哈希（JS vs Python） | `c3407bb5`，一致 |
@@ -33,10 +36,15 @@
 - 聚合哈希是 FNV-1a 32 位，JS 侧用 `Math.imul` 防溢出。
 - 其余交互细节见 `solution/README.md`。
 
+## 已知边界
+
+- 图标几何由 `tools/gen_icons.py` 参数化生成，改几何需重跑生成与打包脚本。
+- 暗/亮两套主题的色值写死在 `app.js` 的调色表里，未做对比度自动检测。
+
 ## 授权
 
 MIT。几何、规范、参考图均为原创，没有第三方图标库。详见 `PROVENANCE.md`。
 
 ---
 
-**English.** A 24-icon line system for an astronomy observation app: 24×24 grid, 1.5 px strokes, round caps, four groups of six (instruments, celestial bodies, observing, star charts). Search, group filter, size/stroke switches, dark/light themes, construction guides, per-icon SVG copy, and sprite/JSON export. `python tools/verify.py` runs 64 checks, including an aggregate hash that matches between JS and Python. MIT.
+**English.** A 24-icon line system for an astronomy observation app: 24×24 grid, 1.5 px strokes, round caps, four groups of six (instruments, celestial bodies, observing, star charts). Search, group filter, size/stroke switches, dark/light themes, construction guides, per-icon SVG copy, and sprite/JSON export. `python tools/verify.py` runs 69 checks, including an aggregate hash that matches between JS and Python. MIT.
